@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Big games. Big attention. More trading? Explore what Super Bowl ads and World Cup matches reveal about stock-market activity.">
+  <meta name="description" content="A Bull who believes every story and a Bear who checks the data. Do Super Bowl ads and World Cup matches change how much Wall Street trades?">
   <meta name="theme-color" content="#07141b">
   <title>Does Wall Street Watch the Game? · ADA Group 60</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2307141b'/%3E%3Cpath d='M12 46V30h8v16m8 0V16h8v30m8 0V24h8v22' stroke='%23a6ebc9' stroke-width='4'/%3E%3C/svg%3E">
@@ -16,17 +16,21 @@
   <script defer src="assets/site.js"></script>
 </head>
 <body>
-<a class="skip-link" href="#intro">Skip to the story</a>
+<a class="skip-link" href="#pundits">Skip to the story</a>
 
 <header class="bug" aria-label="Site">
   <p class="bug-period" aria-hidden="true"><span id="bug-period">Pre-game</span></p>
   <p class="bug-chapter" aria-hidden="true" id="bug-chapter">Does Wall Street watch the game?</p>
+  <p class="bug-score" aria-label="Argument score"><span class="bs-bull">Bull</span><b id="score-bull">0</b><i>–</i><b id="score-bear">0</b><span class="bs-bear">Bear</span></p>
   <button class="bug-menu" type="button" aria-expanded="false" aria-controls="chapter-nav">Chapters</button>
   <nav id="chapter-nav" class="chapter-nav" aria-label="Story sections">
-    <a href="#intro" data-period="Pre-game">The question</a>
+    <a href="#pundits" data-period="Pre-game">Meet the pundits</a>
+    <a href="#intro" data-period="Warm-up">What we measure</a>
     <a href="#advertising" data-period="1st">Super Bowl ads</a>
+    <a href="#halftime" data-period="Half-time">The Super Bowl legend</a>
     <a href="#emotion" data-period="2nd">World Cup results</a>
     <a href="#sponsors" data-period="3rd">World Cup sponsors</a>
+    <a href="#var" data-period="VAR">The review</a>
     <a href="#takeaway" data-period="Full time">The verdict</a>
     <a href="#evidence" data-period="Post-game">Data &amp; methods</a>
   </nav>
@@ -49,12 +53,12 @@
       <div class="hero-title">
         <p class="kicker">From the stadium to the trading floor</p>
         <h1 id="title"><span>Does Wall Street</span> <span>watch the game?</span></h1>
-        <p class="hero-lead">Big games capture our attention. Do they change how much we trade?</p>
-        <a class="cue" href="#intro">Enter the story</a>
+        <p class="hero-lead">Big games grab everyone's attention. Does Wall Street trade more because of them? A Bull and a Bear are about to argue about it.</p>
+        <a class="cue" href="#pundits">Enter the story</a>
       </div>
 
       <div class="hero-scope">
-        <p class="scope-title">One game. Two arenas.</p>
+        <p class="scope-title">Tonight's fixture</p>
         <dl class="scope">
           <div><dt>Super Bowls</dt><dd>21</dd></div>
           <div><dt>World Cups</dt><dd>6</dd></div>
@@ -65,17 +69,71 @@
     </div>
   </section>
 
-  <!-- Scroll-linked ticker: values are filled from story_data.js -->
+  <!-- Scroll-linked ticker: teasers only, no spoilers -->
   <div class="ticker" aria-hidden="true">
     <div class="ticker-track" id="ticker-track">
-      <span><b>Super Bowl advertisers</b> <em class="up" data-tick="sb">+9%</em> per day vs peers</span>
-      <span><b>World Cup, after a loss</b> <em class="up" data-tick="wc">+13%</em> per day</span>
-      <span><b>FIFA sponsors</b> <em>no clear signal</em></span>
-      <span><b>Tests passing after correction</b> <em data-tick="tests">0 / 13</em></span>
+      <span><b>Tonight</b> <em class="up">Bull</em> vs <em class="mint">Bear</em></span>
+      <span><b>Super Bowl Sunday</b> <em>21 games</em> 2000–2020</span>
+      <span><b>World Cup summers</b> <em>402</em> team-matches</span>
+      <span><b>On the line</b> <em class="up">13</em> statistical tests</span>
+      <span><b>Your call</b> <em>place your bets</em></span>
     </div>
   </div>
 
-  <!-- WHAT WE MEASURE: one company, one game — the chart builds as the steps scroll past -->
+  <!-- PRE-GAME: the pundits and the bets -->
+  <section class="pundits" id="pundits" data-name="Meet the pundits" aria-labelledby="pundits-title">
+    <div class="studio" aria-hidden="true">
+      <div class="studio-char studio-bull" data-char="bull" data-mood="smug"><img src="assets/img/characters/bull_smug.webp" alt="" width="480" height="520"></div>
+      <div class="studio-char studio-bear" data-char="bear" data-mood="talk"><img src="assets/img/characters/bear_talk.webp" alt="" width="480" height="520"></div>
+      <div class="studio-desk"><span>Bull</span><span>Bear</span></div>
+    </div>
+    <div class="pundits-copy">
+      <p class="chyron-tag">Pre-game <span>Show</span></p>
+      <h2 id="pundits-title">Meet your pundits.</h2>
+      <div class="convo">
+        <div class="talk" data-who="bull" data-mood="smug"><p>I'm the Bull. I've watched a lot of games, and I'll tell you this: when the whole world is watching, the whole world is trading.</p></div>
+        <div class="talk" data-who="bear" data-mood="talk"><p>I'm the Bear. He might be right. I'd just like to see the data first.</p></div>
+        <div class="talk" data-who="bear" data-mood="point"><p>We'll watch one thing: <strong>trading volume</strong>, the number of shares bought and sold in a day. It doesn't matter whether the price goes up or down. Only how busy the market is.</p></div>
+        <div class="talk" data-who="bull" data-mood="happy"><p>Fine by me. Now, before kick-off: <strong>place your bets!</strong></p></div>
+      </div>
+    </div>
+
+    <form class="bets slips" id="bets" aria-labelledby="bets-title">
+      <div class="bets-head">
+        <h3 id="bets-title">Your predictions</h3>
+        <p>One answer per question. You'll find out how you did along the way.</p>
+      </div>
+      <fieldset data-bet="sb">
+        <legend><span>1</span> After the Super Bowl, do companies that ran an ad trade…</legend>
+        <div class="bet-options">
+          <label><input type="radio" name="sb" value="lot"> a lot more</label>
+          <label><input type="radio" name="sb" value="little"> a little more</label>
+          <label><input type="radio" name="sb" value="none"> no differently</label>
+        </div>
+        <p class="bull-pick">Bull's pick: <b>a lot more</b></p>
+      </fieldset>
+      <fieldset data-bet="wc">
+        <legend><span>2</span> After which World Cup result does a country's fund trade the most?</legend>
+        <div class="bet-options">
+          <label><input type="radio" name="wc" value="win"> a win</label>
+          <label><input type="radio" name="wc" value="draw"> a draw</label>
+          <label><input type="radio" name="wc" value="loss"> a loss</label>
+        </div>
+        <p class="bull-pick">Bull's pick: <b>a win</b></p>
+      </fieldset>
+      <fieldset data-bet="sp">
+        <legend><span>3</span> Do official World Cup sponsors trade more during the tournament?</legend>
+        <div class="bet-options">
+          <label><input type="radio" name="sp" value="yes"> yes</label>
+          <label><input type="radio" name="sp" value="no"> no</label>
+        </div>
+        <p class="bull-pick">Bull's pick: <b>yes, obviously</b></p>
+      </fieldset>
+      <p class="bets-status" id="bets-status" aria-live="polite">No bets yet. You can also just scroll on.</p>
+    </form>
+  </section>
+
+  <!-- WARM-UP: one company, one game; the chart builds as the dialogue scrolls past -->
   <section class="explainer" id="intro" data-name="What we measure" aria-labelledby="explainer-title">
     <div class="explainer-field" aria-hidden="true"></div>
     <figure class="explainer-figure">
@@ -86,74 +144,176 @@
     </figure>
     <div class="explainer-steps">
       <div class="ex-step" data-to="-1" data-show="day0">
+        <p class="chyron-tag">Warm-up <span>One game</span></p>
         <h2 id="explainer-title">One company, one game.</h2>
-        <p>This is how many Coca-Cola shares changed hands each day in the three months before the 2014 Super Bowl.</p>
+        <div class="talk" data-who="bear" data-mood="talk"><p>Let's warm up with a single example: <strong>Coca-Cola</strong>, around the 2014 Super Bowl. This line is how many of its shares changed hands each day.</p></div>
       </div>
       <div class="ex-step" data-to="-1" data-show="window baseline day0">
-        <p>First we work out what a normal day looks like: the typical volume between 60 and 11 trading days before the game. For Coca-Cola, that is about <strong>13 million shares</strong>.</p>
+        <div class="talk" data-who="bear" data-mood="point"><p>First, what does a <em>normal</em> day look like? We take the typical volume from 60 to 11 trading days before the game. For Coca-Cola: about <strong>13 million shares</strong>.</p></div>
       </div>
       <div class="ex-step" data-to="2" data-show="baseline day0 gap">
-        <p>Coca-Cola advertised during the game. On the next trading day, <strong>23 million shares</strong> were traded: about 1.8 times a normal day.</p>
+        <div class="talk" data-who="bull" data-mood="happy"><p>Coca-Cola ran an ad, and the next trading day <strong>23 million shares</strong> traded. That's <strong>1.8 times</strong> a normal day! I rest my case.</p></div>
       </div>
       <div class="ex-step" data-to="2" data-show="baseline day0 band">
-        <p>The extra trading over the first days after the game, compared with normal, is what we call <strong>abnormal volume</strong>. We measure it for every company and every game: three trading days for the Super Bowl, two for the World Cup.</p>
+        <div class="talk" data-who="bear" data-mood="talk"><p>That extra trading above normal, in the first days after the game, is what we call <strong>abnormal volume</strong>. We measure it over three trading days after a Super Bowl and two after a World Cup match.</p></div>
       </div>
       <div class="ex-step" data-to="10" data-show="baseline day0 earn">
-        <p>But volume jumps for other reasons too. Two weeks later, Coca-Cola reported its earnings and <strong>46 million shares</strong> changed hands, twice the game-day level. One company proves little.</p>
+        <div class="talk" data-who="bear" data-mood="stern"><p>But keep watching. Two weeks later Coca-Cola published its quarterly results, and <strong>46 million shares</strong> traded: twice the game-day level.</p></div>
+        <div class="talk" data-who="bull" data-mood="shock"><p>But there was no game that day!</p></div>
       </div>
       <div class="ex-step ex-step-last" data-to="10" data-show="baseline band earn">
-        <p>We measure <strong>shares traded, not price gains</strong>. Each stock is compared with its recent normal activity, then with other companies or other years. Here is what survives those comparisons.</p>
+        <div class="talk" data-who="bear" data-mood="smile"><p>Right. Volume jumps for all sorts of reasons, so one company on its own tells us very little. We'll do this for every company and every game, and each time ask <strong>compared to what?</strong></p></div>
       </div>
     </div>
   </section>
 
-  <!-- CHAPTER 1 -->
+  <!-- 1ST: SUPER BOWL ADS -->
   <section class="chapter ch-ads" id="advertising" data-period="1st" data-name="Super Bowl ads" aria-labelledby="ads-title">
     <div class="scene" aria-hidden="true">
       <div class="scene-art">
         <img src="assets/img/ch1_jumbotron.webp" alt="" width="1728" height="1296" loading="lazy" id="jumbo-img">
         <div class="jumbo-screen" id="jumbo-screen">
-          <p class="jumbo-label">Advertisers vs peers</p>
-          <p class="jumbo-value"><span id="jumbo-value">+0%</span></p>
-          <p class="jumbo-label">per day, three trading days</p>
+          <p class="jumbo-label" id="jumbo-label">Super Bowl Sunday</p>
+          <p class="jumbo-value"><span id="jumbo-value">21</span></p>
+          <p class="jumbo-label" id="jumbo-sub">games, 2000–2020</p>
         </div>
       </div>
       <div class="scene-dim"></div>
     </div>
     <div class="steps">
-      <div class="step step-title">
+      <div class="step step-title" data-jumbo="Super Bowl Sunday|21|games, 2000–2020">
         <div class="chyron">
-          <p class="chyron-tag">Super Bowl <span>Advertising</span></p>
-          <h2 id="ads-title">A small bump.<br>A big “compared to what?”</h2>
-          <p class="chyron-lead">The apparent ad effect changes with the comparison. Earnings announcements and the choice of peers make a big difference.</p>
+          <p class="chyron-tag">1st quarter <span>Super Bowl ads</span></p>
+          <h2 id="ads-title">The ads are on.<br>Is Wall Street watching?</h2>
+          <p class="chyron-lead">Every February, companies pay millions for a 30-second Super Bowl commercial. We follow 71 advertisers over 21 games, next to 87 similar companies that didn't advertise (their "peers").</p>
         </div>
       </div>
-      <div class="step step-work">
+
+      <div class="step step-talk" data-jumbo="Advertisers vs peers|+7%|per day, three trading days">
+        <div class="convo">
+          <div class="talk" data-who="bull" data-mood="happy"><p>Easy. On the Monday after the game, advertisers trade more than their peers, about <strong>7% more per day</strong> for three days. Ads work!</p></div>
+          <div class="talk" data-who="bear" data-mood="think"><p>Hmm. Late January, early February… what else happens then?</p></div>
+          <div class="talk" data-who="bear" data-mood="point"><p><strong>Earnings season!</strong> That's when companies publish their quarterly results, and a release day typically has 2.5 times normal volume. If an advertiser reports that week, it looks busy. If its rival reports, it looks quiet.</p></div>
+        </div>
+      </div>
+
+      <div class="step step-work" data-jumbo="Earnings season|2.5×|volume on a results day">
+        <div class="panel">
+          <div class="panel-copy">
+            <div class="talk talk-panel" data-who="bear" data-mood="point"><p>Here's the gap between advertisers and their peers, split by who published results that week. Now look at the <strong>grey bars</strong>: the same companies, in years when they didn't advertise.</p></div>
+            <div class="talk talk-panel" data-who="bull" data-mood="shock"><p>Hang on. The grey bars look the same, and those years had no ad at all.</p></div>
+          </div>
+          <figure class="chart-panel">
+            <figcaption><h3>Who reported results that week?</h3><p>Advertisers' extra trading compared with their peers, per day, days 0–2</p></figcaption>
+            <button class="expand-chart" type="button" data-expand="chart-earn" aria-label="Expand earnings chart">Explore full screen</button>
+            <div class="chart" id="chart-earn" role="img" aria-label="Gap in trading volume between advertisers and peers, split by earnings releases, in ad years and in years without an ad."></div>
+            <p class="chart-note">Approximate % per day. Amber: years with an ad. Grey: the same companies in years without one.</p>
+          </figure>
+        </div>
+      </div>
+
+      <div class="step step-talk" data-jumbo="Compared to what?|?|let's be fair">
+        <div class="convo">
+          <div class="talk" data-who="bull" data-mood="sad"><p>So my 7% is just… earnings noise?</p></div>
+          <div class="talk" data-who="bear" data-mood="talk"><p>Partly. A fairer test compares each company <strong>with itself</strong>: its gap to its peers in years with an ad, against the same gap in its years without one. The calendar quirks cancel out.</p></div>
+        </div>
+      </div>
+
+      <div class="step step-work" data-jumbo="Fair comparison|+9%|per day, three trading days">
         <div class="panel">
           <div class="panel-copy">
             <div class="choice-group" role="group" aria-label="Choose a Super Bowl comparison">
-              <button type="button" data-model="D1" aria-pressed="true">Peers + own history</button>
-              <button type="button" data-model="P2" aria-pressed="false">Own history only</button>
-              <button type="button" data-model="D3" aria-pressed="false">Add earnings controls</button>
+              <button type="button" data-model="A" aria-pressed="false">Bull's: vs peers</button>
+              <button type="button" data-model="D1" aria-pressed="true">Fair: vs own other years</button>
+              <button type="button" data-model="D3" aria-pressed="false">+ earnings checked</button>
+              <button type="button" data-model="P2" aria-pressed="false">Ignore peers</button>
             </div>
             <div class="readout" aria-live="polite" aria-atomic="true">
-              <p class="estimate" id="sb-estimate">About +9%</p>
-              <p id="sb-insight">Estimated daily difference over three trading days. Much of the gap comes from peers trading less.</p>
+              <p class="estimate" id="sb-estimate">+9% per day</p>
             </div>
-            <p class="verdict"><span>Verdict</span> Suggestive, not established.</p>
+            <div class="talk talk-panel" data-who="bear" data-mood="talk" id="sb-talk"><p id="sb-insight">Our main comparison. Each company is compared with its own years without an ad.</p></div>
           </div>
           <figure class="chart-panel">
-            <figcaption><h3>Change the comparison. Change the estimate.</h3><p>Estimated daily difference · first three trading days</p></figcaption>
+            <figcaption><h3>Change the comparison. Change the answer.</h3><p>Extra trading per day for advertisers, Monday to Wednesday after the game</p></figcaption>
             <button class="expand-chart" type="button" data-expand="chart-sb" aria-label="Expand Super Bowl chart">Explore full screen</button>
-            <div class="chart" id="chart-sb" role="img" aria-label="Super Bowl estimates and 95 percent confidence intervals across three comparison methods."></div>
-            <p class="chart-note">Dots: estimates. Lines: 95% intervals before multiple-testing correction. Zero means no difference.</p>
+            <div class="chart" id="chart-sb" role="img" aria-label="Super Bowl estimates and 95 percent intervals for four ways of comparing advertisers."></div>
+            <p class="chart-note">Dots: best estimate. Lines: the range the true value probably lies in (95%). If a line crosses 0, "no effect" can't be ruled out.</p>
           </figure>
+        </div>
+      </div>
+
+      <div class="step step-talk" data-jumbo="Placebo test|45|Mondays, only one is real">
+        <div class="convo">
+          <div class="talk" data-who="bear" data-mood="point"><p>One more check. If ads really matter, the <strong>real</strong> Super Bowl Monday should stand out from ordinary Mondays. So we ran the same comparison on 44 fake dates, months away from any game.</p></div>
+          <div class="talk" data-who="bull" data-mood="happy"><p>A game! Let me guess which one is real.</p></div>
+        </div>
+      </div>
+
+      <div class="step step-work" data-jumbo="Placebo test|1 of 45|real Monday comes first">
+        <div class="panel panel-game">
+          <div class="panel-copy">
+            <h3 class="game-title">Your turn: which one is the real Super Bowl Monday?</h3>
+            <p class="game-text" id="placebo-text">Each dot is one Monday. One of them is the Monday after a Super Bowl; the other 44 are ordinary Mondays months away from any game. Click the one you think is real.</p>
+            <button class="btn btn-ghost" type="button" id="placebo-reveal">Just show me</button>
+          </div>
+          <figure class="chart-panel">
+            <figcaption><h3>Which Monday had the Super Bowl?</h3><p>Fair comparison, extra trading per day, days 0–2</p></figcaption>
+            <div class="placebo" id="placebo" role="group" aria-label="45 Mondays: choose the real Super Bowl Monday"></div>
+            <p class="chart-note">Fake Mondays are 3 to 24 weeks before or after the real game.</p>
+          </figure>
+        </div>
+      </div>
+
+      <div class="step step-talk step-verdict" data-jumbo="Verdict|+1 to 9%|per day, depending on the comparison">
+        <div class="convo">
+          <div class="talk" data-who="bear" data-mood="smile"><p>The real Monday comes first, ahead of all 44 fakes, though not by much. One twist: most of the gap comes from the <strong>peers trading less</strong>, not from the advertisers trading more. Maybe an ad pulls attention away from its rivals for a few days.</p></div>
+          <div class="talk" data-who="bull" data-mood="smug"><p>So I win this one?</p></div>
+          <div class="talk" data-who="bear" data-mood="talk"><p>Half a point. Depending on the comparison, advertisers trade about <strong>1% to 9% more per day</strong>. Every version is positive, but 21 Super Bowls aren't enough to prove it.</p></div>
+        </div>
+        <div class="verdict-card card-yellow" data-score="0.5,0.5">
+          <p class="verdict"><span>Verdict</span> Suggestive, not established.</p>
+          <p class="bet-result" data-bet-result="sb"></p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- CHAPTER 2 -->
+  <!-- HALF-TIME: the Super Bowl indicator -->
+  <section class="halftime" id="halftime" data-period="Half-time" data-name="The Super Bowl legend" aria-labelledby="halftime-title">
+    <div class="halftime-inner">
+      <div class="halftime-head">
+        <p class="chyron-tag">Half-time <span>Show</span></p>
+        <h2 id="halftime-title">A Wall Street legend<br>on trial.</h2>
+        <div class="convo">
+          <div class="talk" data-who="bull" data-mood="smug"><p>Half-time trivia! There's an old saying on Wall Street: if a team from the <strong>NFC</strong> wins the Super Bowl, stocks go up that year. If an AFC team wins, they go down.</p></div>
+          <div class="talk" data-who="bear" data-mood="think"><p>Let's check it on the whole US market (the SPY fund), from the Monday after the game to the end of the year, for 27 years: 1993 to 2019.</p></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-copy">
+          <div class="choice-group" role="group" aria-label="Choose a forecasting rule">
+            <button type="button" data-rule="legend" aria-pressed="true">The legend</button>
+            <button type="button" data-rule="up" aria-pressed="false">Always say "up"</button>
+          </div>
+          <div class="readout" aria-live="polite" aria-atomic="true">
+            <p class="estimate" id="ind-score">10 / 27</p>
+            <p id="ind-insight">years called correctly by the legend</p>
+          </div>
+          <div class="talk talk-panel" data-who="bear" data-mood="smile" id="ind-talk"><p>The legend was right in <strong>37%</strong> of years. A lazy forecaster who says "stocks go up" every single year was right in 74%. And stocks actually did a bit better after AFC wins (+12.4%) than after NFC wins (+9.7%).</p></div>
+        </div>
+        <figure class="chart-panel">
+          <figcaption><h3>Each bar is one year</h3><p>Return of the US market (SPY) from the Monday after the Super Bowl to the end of the year</p></figcaption>
+          <div class="chart" id="chart-ind" role="img" aria-label="Yearly returns of SPY after the Super Bowl, 1993 to 2019, marked by whether the forecast rule was right."></div>
+          <p class="chart-note">Coloured bars: years the rule called right. Dark bars: years it got wrong. Hover a bar to see who won.</p>
+        </figure>
+      </div>
+      <div class="convo convo-end" data-score="0,1">
+        <div class="talk" data-who="bull" data-mood="sad"><p>Fine, forget the legend. Back to football. The round-ball kind.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2ND: WORLD CUP RESULTS -->
   <section class="chapter ch-emotion" id="emotion" data-period="2nd" data-name="World Cup results" aria-labelledby="emotion-title">
     <div class="scene" aria-hidden="true">
       <div class="scene-art"><img src="assets/img/ch2_fan.webp" alt="" width="1080" height="1440" loading="lazy"></div>
@@ -162,37 +322,57 @@
     <div class="steps">
       <div class="step step-title">
         <div class="chyron">
-          <p class="chyron-tag">World Cup <span>Emotion</span></p>
-          <h2 id="emotion-title">A defeat leaves<br>a faint trace.</h2>
-          <p class="chyron-lead">Country funds trade more after a loss in the simple comparison. But the pattern does not hold up in the fuller models or after correcting for multiple tests.</p>
+          <p class="chyron-tag">2nd half <span>World Cup results</span></p>
+          <h2 id="emotion-title">Your team plays.<br>Does your country's fund move?</h2>
+          <p class="chyron-lead">Summer: six World Cups, 1998–2018. Each country is followed through a US-listed fund that invests in it (an ETF). That gives 402 team-matches and 28 funds.</p>
         </div>
       </div>
+
+      <div class="step step-talk">
+        <div class="convo">
+          <div class="talk" data-who="bull" data-mood="happy"><p>This one's easy. Your team wins, everyone's in a good mood, everyone buys.</p></div>
+          <div class="talk" data-who="bear" data-mood="talk"><p>We compare the team's fund with the funds of countries that weren't playing that day. That way, a busy day for everyone doesn't count as a football effect.</p></div>
+        </div>
+      </div>
+
       <div class="step step-work">
         <div class="panel">
           <div class="panel-copy">
             <div class="choice-group" role="group" aria-label="Choose a match result">
-              <button type="button" data-outcome="win" aria-pressed="false">Win</button>
+              <button type="button" data-outcome="win" aria-pressed="true">Win</button>
               <button type="button" data-outcome="draw" aria-pressed="false">Draw</button>
-              <button type="button" data-outcome="loss" aria-pressed="true">Loss</button>
+              <button type="button" data-outcome="loss" aria-pressed="false">Loss</button>
             </div>
             <div class="readout" aria-live="polite" aria-atomic="true">
-              <p class="estimate" id="wc-estimate">About +13%</p>
-              <p id="wc-insight">estimated per day after a loss, over two trading days.</p>
+              <p class="estimate" id="wc-estimate">−3% per day</p>
+              <p id="wc-insight">On average, after a win, over two trading days.</p>
             </div>
-            <p class="verdict"><span>Verdict</span> A hint, too noisy to confirm.</p>
+            <div class="talk talk-panel" data-who="bull" data-mood="sad" id="wc-talk"><p id="wc-line">…a win changes nothing? Where's my party?</p></div>
           </div>
           <figure class="chart-panel">
-            <figcaption><h3>Win, draw or lose?</h3><p>Compared with country funds whose teams were not playing</p></figcaption>
+            <figcaption><h3>Every dot is one team after one match</h3><p>Fund's trading compared with funds whose team wasn't playing, per day, days 0–1</p></figcaption>
             <button class="expand-chart" type="button" data-expand="chart-wc" aria-label="Expand World Cup chart">Explore full screen</button>
-            <div class="chart" id="chart-wc" role="img" aria-label="Estimated daily trading-volume differences after World Cup wins, draws and losses, with 95 percent confidence intervals."></div>
-            <p class="chart-note">402 team-matches. Dots: estimates. Lines: 95% intervals before multiple-testing correction.</p>
+            <div class="chart" id="chart-wc" role="img" aria-label="402 team-matches by result, with the average for wins, draws and losses."></div>
+            <p class="chart-note">1× = as busy as the funds whose team wasn't playing. White line: the average for each result.</p>
           </figure>
+        </div>
+      </div>
+
+      <div class="step step-talk step-verdict">
+        <div class="convo">
+          <div class="talk" data-who="bull" data-mood="shock"><p>Losses?! Fans trade <em>more</em> after their team loses?</p></div>
+          <div class="talk" data-who="bear" data-mood="point"><p>Economists found something similar for share prices back in 2007: a defeat drags a country's market down, a win barely registers. Most fans expect to win, so a win isn't news. Here it's mostly <strong>group-stage losses</strong> (about +18% a day). After an elimination it's only +4%.</p></div>
+          <div class="talk" data-who="bear" data-mood="stern"><p>But look at the dots. Small funds often double or halve their volume for no football reason at all. With this much noise, only an effect of around <strong>+32% a day</strong> would show up reliably. So, about +12% a day after a loss. Interesting, but I wouldn't bet on it.</p></div>
+        </div>
+        <div class="verdict-card card-yellow" data-score="0,1">
+          <p class="verdict"><span>Verdict</span> A hint, too noisy to confirm.</p>
+          <p class="bet-result" data-bet-result="wc"></p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- CHAPTER 3 -->
+  <!-- 3RD: WORLD CUP SPONSORS -->
   <section class="chapter ch-sponsors" id="sponsors" data-period="3rd" data-name="World Cup sponsors" aria-labelledby="sponsors-title">
     <div class="scene" aria-hidden="true">
       <div class="scene-art"><img src="assets/img/ch3_boards.webp" alt="" width="2240" height="960" loading="lazy"></div>
@@ -201,76 +381,146 @@
     <div class="steps">
       <div class="step step-title">
         <div class="chyron">
-          <p class="chyron-tag">World Cup <span>Sponsorship</span></p>
-          <h2 id="sponsors-title">A month of logos.<br>No clear market signal.</h2>
-          <p class="chyron-lead">Sponsors show no convincing increase against the same weeks in adjacent years. One outlier—BP in 2010—coincides with the Deepwater Horizon disaster.</p>
+          <p class="chyron-tag">3rd quarter <span>Sponsors</span></p>
+          <h2 id="sponsors-title">A month of logos.<br>Does anyone trade on it?</h2>
+          <p class="chyron-lead">FIFA's official sponsors (Coca-Cola, Visa, McDonald's and others) are on every pitch-side board for a month. Nike dresses many of the teams.</p>
         </div>
       </div>
+
+      <div class="step step-talk">
+        <div class="convo">
+          <div class="talk" data-who="bull" data-mood="smug"><p>A whole month of logos on every TV in the world. That has to show up somewhere.</p></div>
+          <div class="talk" data-who="bear" data-mood="talk"><p>There's no single match day here, so we compare each sponsor's trading during the tournament with <strong>the same weeks one year before and one year after</strong>.</p></div>
+        </div>
+      </div>
+
       <div class="step step-work">
         <div class="panel">
           <div class="panel-copy">
-            <button class="toggle" type="button" id="bp-toggle" aria-pressed="false">Exclude BP in 2010</button>
-            <p class="outlier-insight" id="sponsor-insight" aria-live="polite">One extreme observation can move an average.</p>
-            <p class="verdict"><span>Verdict</span> No clear effect detected. Six tournaments limit what we can conclude.</p>
+            <button class="btn btn-bear" type="button" id="bp-toggle" aria-pressed="false">Remove BP in 2010</button>
+            <div class="readout" aria-live="polite" aria-atomic="true">
+              <p class="estimate" id="sp-estimate">1.02×</p>
+              <p id="sponsor-insight">28 sponsor-tournaments.</p>
+            </div>
+            <div class="talk talk-panel" data-who="bull" data-mood="happy" id="sp-talk"><p id="sp-line">See that amber dot far on the right? Football fever!</p></div>
           </div>
           <figure class="chart-panel">
-            <figcaption><h3>See what one outlier changes</h3><p>Each dot is a sponsor in one World Cup</p></figcaption>
+            <figcaption><h3>Each dot is a sponsor in one World Cup</h3><p>Trading during the tournament compared with the same weeks in the years before and after</p></figcaption>
             <button class="expand-chart" type="button" data-expand="chart-sponsors" aria-label="Expand sponsor chart">Explore full screen</button>
-            <div class="chart" id="chart-sponsors" role="img" aria-label="Sponsor tournament effects, with BP in 2010 highlighted. The dashed line is the sample mean."></div>
-            <p class="chart-note">Difference in average daily log volume versus adjacent years. Zero means no difference; the dashed line shows the mean.</p>
+            <div class="chart" id="chart-sponsors" role="img" aria-label="Sponsor tournament effects, with BP in 2010 highlighted. The dashed line is the average."></div>
+            <p class="chart-note">1× = as busy as in the other years. Dashed line: the average.</p>
           </figure>
+        </div>
+      </div>
+
+      <div class="step step-talk step-verdict">
+        <div class="convo">
+          <div class="talk" data-who="bear" data-mood="talk"><p>Without BP, sponsors trade no more than in other years. <strong>Nike too</strong>: nothing, in all six tournaments. Sponsorships are announced years in advance, so there's no news on any given day to trade on.</p></div>
+          <div class="talk" data-who="bull" data-mood="sad"><p>A month of logos for nothing…</p></div>
+          <div class="talk" data-who="bear" data-mood="smile"><p>It probably sells soda. It just doesn't move the shares.</p></div>
+        </div>
+        <div class="verdict-card card-red" data-score="0,1">
+          <p class="verdict"><span>Verdict</span> No effect detected. Big effects are ruled out; small ones, not.</p>
+          <p class="bet-result" data-bet-result="sp"></p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- VERDICT -->
+  <!-- VAR: multiple testing as a penalty shootout -->
+  <section class="var" id="var" data-period="VAR" data-name="The review" aria-labelledby="var-title">
+    <div class="var-inner">
+      <div class="var-head">
+        <p class="chyron-tag">VAR <span>Review</span></p>
+        <h2 id="var-title">Every goal gets a second look.</h2>
+        <div class="convo">
+          <div class="talk" data-who="bull" data-mood="happy"><p>Let's count. Every test where the effect looks real is a goal for me.</p></div>
+          <div class="talk" data-who="bear" data-mood="talk"><p>We ran <strong>13 tests</strong> in total: the Super Bowl comparisons, the World Cup results, the sponsors, the legend. Each one gets a p-value: how often luck alone would give a result this big if nothing were going on. Below 5% counts as a goal.</p></div>
+        </div>
+      </div>
+
+      <div class="shootout" id="shootout">
+        <div class="pitch" aria-hidden="true">
+          <svg class="goal" viewBox="0 0 600 220" preserveAspectRatio="xMidYMax meet">
+            <defs><pattern id="net" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 0L16 16M16 0L0 16" stroke="rgba(234,242,238,.18)" stroke-width="1"/></pattern></defs>
+            <rect x="60" y="20" width="480" height="180" fill="url(#net)"/>
+            <path d="M60 200V20h480v180" fill="none" stroke="#eaf2ee" stroke-width="8" stroke-linejoin="round"/>
+            <path d="M0 200h600" stroke="rgba(234,242,238,.35)" stroke-width="3"/>
+          </svg>
+          <div class="keeper" data-char="bear" data-mood="stern"><img src="assets/img/characters/bear_stern.webp" alt="" width="480" height="520"></div>
+          <div class="balls" id="balls"></div>
+        </div>
+        <div class="shoot-side">
+          <div class="shoot-score"><span>Goals</span><b id="goal-count">0</b><span class="of">of 13 shots</span></div>
+          <div class="shoot-actions">
+            <button type="button" class="btn btn-bull" id="btn-shoot">Take the 13 penalties</button>
+            <button type="button" class="btn btn-bear-line" id="btn-luck" disabled>Play a season with no real effects</button>
+            <button type="button" class="btn btn-bear btn-var" id="btn-var" disabled>Call VAR</button>
+          </div>
+          <p class="lock-hint" id="lock-hint">Take the penalties first to unlock the other two.</p>
+          <div class="talk talk-panel" data-who="bear" data-mood="talk" id="var-talk"><p id="var-line">Hover a ball (or tap it) to see which test it is.</p></div>
+        </div>
+        <ol class="shot-list" id="shot-list" aria-label="The 13 tests"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- FULL TIME -->
   <section class="takeaway" id="takeaway" data-period="Full time" data-name="The verdict" aria-labelledby="takeaway-title">
     <div class="takeaway-inner">
-      <div class="scoreboard" aria-label="Overall result">
+      <div class="scoreboard" aria-label="Overall result" data-score="0,1">
         <img class="whistle" src="assets/img/end_whistle.webp" alt="" width="819" height="819" loading="lazy">
-        <p class="score-context">After correcting for multiple tests</p>
+        <p class="score-context">After the VAR review</p>
         <p class="score"><span id="significant-count">0</span><span class="score-divider">/</span><span id="test-count">13</span></p>
-        <p class="score-label">primary tests pass the 5% significance threshold.</p>
+        <p class="score-label">tests still count as a clear effect.</p>
         <div class="lamps" id="lamps" aria-hidden="true"></div>
-        <p class="score-foot">A few hints. No clear winner.</p>
       </div>
       <div class="takeaway-copy">
         <p class="chyron-tag">The final whistle</p>
-        <h2 id="takeaway-title">Attention is easy to see. Its market effect is harder to isolate.</h2>
-        <p>Our data do not establish a sports-driven trading effect. That does not prove there is none: small effects can hide in noisy markets.</p>
+        <h2 id="takeaway-title">Wall Street watches the game. A little, and only briefly.</h2>
+        <div class="convo">
+          <div class="talk" data-who="bull" data-mood="sad"><p>So… Wall Street doesn't watch the game at all?</p></div>
+          <div class="talk" data-who="bear" data-mood="smile"><p>A little, and only briefly. Where there's a signal it's <strong>small</strong> (under 10% a day) and short (two or three days). A company's quarterly results move volume far more than any ad or match.</p></div>
+          <div class="talk" data-who="bear" data-mood="point"><p>And "not proven" doesn't mean "proven not". With only 21 Super Bowls, even a real 9% effect would show up in our tests only about two times in three.</p></div>
+          <div class="talk" data-who="bull" data-mood="happy"><p>So… rematch when there's more data?</p></div>
+          <div class="talk" data-who="bear" data-mood="smile"><p>Rematch. Same time next season.</p></div>
+        </div>
         <a class="cta" href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-60/blob/main/results.ipynb">Read the full analysis</a>
       </div>
     </div>
+    <div class="match-report" id="match-report" aria-label="Match report"></div>
   </section>
 
   <!-- DETAILS -->
   <section class="evidence" id="evidence" data-period="Post-game" data-name="Data &amp; methods" aria-labelledby="evidence-title">
     <div class="evidence-heading">
-      <h2 id="evidence-title">Curious about the details?</h2>
-      <p>The short story ends here. The evidence stays open.</p>
+      <h2 id="evidence-title">Post-match analysis</h2>
+      <p>The story ends here. For the curious, here are the details behind it.</p>
     </div>
     <details id="methods"><summary>How we measured it</summary><div class="detail-content">
-      <p>Normal activity is the mean of log(1 + volume) over trading days −60 to −11, with at least 30 valid observations. We sum deviations over three days for the Super Bowl and two for World Cup matches. Chart percentages transform the average log difference per day; they are not changes in total shares across the window.</p>
-      <p>We use peer and own-history comparisons, earnings controls, placebo dates, alternative windows, bootstrap intervals and a Benjamini–Hochberg correction for 13 primary hypotheses. The notebook contains the specifications and exploratory checks.</p>
+      <p><strong>Abnormal volume.</strong> For each event, a stock's normal level is its average log volume over trading days −60 to −11 (at least 30 valid days). Abnormal volume is the daily difference from that level, summed over days 0–2 for the Super Bowl (Monday to Wednesday) and days 0–1 for World Cup matches.</p>
+      <p><strong>Percentages.</strong> Effects are differences in log volume. As in the notebook, we divide by the number of days and read 0.01 as about 1%: a three-day sum of 0.27 is about +9% a day. The sponsor and World Cup dot charts show multiples of normal volume instead (1× = usual).</p>
+      <p><strong>Comparisons.</strong> Super Bowl: advertisers against hand-picked peers (design A), each company against its own years without an ad (P), and its gap to peers in ad years against the same gap in other years (D, our main design). Earnings releases come from SEC EDGAR. World Cup: each country fund against the funds of countries not playing. Sponsors: tournament weeks against the same weeks in the years before and after.</p>
+      <p><strong>Uncertainty.</strong> Clustered standard errors, bootstrap intervals, 44 placebo dates for the Super Bowl, and a Benjamini–Hochberg correction across the 13 primary tests (the "VAR").</p>
     </div></details>
-    <details id="limitations"><summary>What these data cannot tell us</summary><div class="detail-content"><ul>
-      <li>US-listed country funds do not directly measure a nation's mood.</li>
-      <li>Incomplete advertiser lists, selected peers and uneven earnings coverage limit attribution.</li>
-      <li>World Cup windows can overlap; late-match baselines can contain earlier tournament days.</li>
-      <li>Only six tournaments and 21 Super Bowls constrain precision. Small effects may remain undetected.</li>
+    <details id="limitations"><summary>What these data can't tell us</summary><div class="detail-content"><ul>
+      <li>US-listed country funds reflect US investors' attention more than a nation's mood. England and Scotland share one fund, and the USA is left out.</li>
+      <li>Ad lists are incomplete before 2010, and earnings dates are missing for some foreign companies.</li>
+      <li>Peers were chosen by hand. With stricter industry matching, the Super Bowl estimate shrinks.</li>
+      <li>Only 21 Super Bowls and 6 World Cups: small effects may stay hidden.</li>
+      <li>The dataset only contains companies still listed in 2020, and it stops in April 2020.</li>
     </ul></div></details>
     <details id="numbers"><summary>Explore the numbers</summary><div class="detail-content">
-      <p>Unadjusted 95% intervals for the two headline charts. Percentages are daily geometric-average relative differences.</p>
-      <div class="table-scroll" tabindex="0" role="region" aria-label="Chart values"><table><caption>Headline chart values</caption><thead><tr><th scope="col">Comparison</th><th scope="col">Estimate</th><th scope="col">95% interval</th><th scope="col">Observations</th></tr></thead><tbody id="chart-values"></tbody></table></div>
-      <h3>The 13 primary tests</h3><p>Adjusted p-values below 0.05 meet the chosen significance threshold. Different tests use different estimands; estimates are in the notebook.</p>
-      <div class="table-scroll" tabindex="0" role="region" aria-label="Primary statistical tests"><table><caption>Multiple-testing correction</caption><thead><tr><th scope="col">Test</th><th scope="col">p</th><th scope="col">Adjusted p</th></tr></thead><tbody id="test-values"></tbody></table></div>
+      <p>Headline estimates with their 95% intervals, before the multiple-testing correction. Per-day figures follow the notebook's convention.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Chart values"><table><caption>Headline estimates</caption><thead><tr><th scope="col">Comparison</th><th scope="col">Estimate</th><th scope="col">95% interval</th><th scope="col">Observations</th></tr></thead><tbody id="chart-values"></tbody></table></div>
+      <h3>The 13 primary tests</h3><p>An adjusted p-value below 0.05 would count as a significant effect after the correction. None is.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Primary statistical tests"><table><caption>Multiple-testing correction (Benjamini–Hochberg)</caption><thead><tr><th scope="col">Test</th><th scope="col">p</th><th scope="col">Adjusted p</th></tr></thead><tbody id="test-values"></tbody></table></div>
     </div></details>
     <details id="sources"><summary>Data, code &amp; team</summary><div class="detail-content">
       <ul class="source-links"><li><a href="https://www.kaggle.com/datasets/jacksoncrow/stock-market-dataset">Stock Market Dataset</a></li><li><a href="https://github.com/fivethirtyeight/superbowl-ads">FiveThirtyEight Super Bowl ads</a></li><li><a href="https://github.com/jfjelstul/worldcup">Fjelstul World Cup Database</a></li><li><a href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces">SEC EDGAR</a></li><li><a href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-60/blob/main/data/README.md">All sources &amp; data decisions</a></li><li><a href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-60">Code, contributions &amp; AI disclosure</a></li></ul>
       <p>Mohamed Amine Hafaidhia, Ilyass Bouazza, Ghaith Skhiri, Alae Messaoudi</p>
     </div></details>
-    <noscript><p class="notice">The story is readable without JavaScript. Enable JavaScript for the interactive charts and tables, or <a href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-60/blob/main/results.ipynb">read the saved notebook</a>.</p></noscript>
+    <noscript><p class="notice">The story is readable without JavaScript. Enable JavaScript for the characters, charts and games, or <a href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-60/blob/main/results.ipynb">read the saved notebook</a>.</p></noscript>
     <p class="notice" id="data-error" hidden>Interactive figures could not load. The findings above remain readable; the full results are available in the notebook.</p>
   </section>
 </main>
@@ -284,7 +534,7 @@
 
 <footer class="site-footer">
   <p>EPFL Applied Data Analysis 2026, Group 60<br><span class="team">Ghaith Skhiri, Alae Messaoudi, Amine Hafaidhia, Ilyass Bouazza</span></p>
-  <p class="credit">Illustrations generated by the team with Google Gemini. They are AI-made and carry Google's SynthID watermark.</p>
+  <p class="credit">Illustrations, including the Bull and the Bear, generated by the team with Google Gemini. They are AI-made and carry Google's SynthID watermark.</p>
   <a href="#top">Back to top</a>
 </footer>
 </body>
