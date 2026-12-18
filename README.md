@@ -2,8 +2,7 @@
 
 Data story for our EPFL Applied Data Analysis (CS-401) project, Group 60.
 
-**Live site:** https://ghaith-sk.github.io/ada-data-story/
-
+**Live site:** https://wallstreet-watches-the-game.github.io/
 **Analysis repo:** https://github.com/epfl-ada/ada2026-ada-2026-project-group-60
 
 A confident Bull and a sceptical Bear argue about whether the Super Bowl and the World Cup make Wall Street trade more. Readers bet on the outcome, play small games (spot the real Super Bowl Monday, a VAR penalty shootout) and see the data behind each verdict.
