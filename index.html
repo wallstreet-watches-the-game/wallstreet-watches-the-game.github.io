@@ -77,17 +77,19 @@
 
   <!-- WHAT WE MEASURE: one company, one game — the chart builds as the steps scroll past -->
   <section class="explainer" id="intro" data-name="What we measure" aria-labelledby="explainer-title">
+    <div class="explainer-field" aria-hidden="true"></div>
     <figure class="explainer-figure">
       <figcaption><b>Coca-Cola</b> shares traded per day, around the 2014 Super Bowl</figcaption>
+      <p class="ko-readout" aria-hidden="true"><b id="ko-read-v">14.2M</b> <span id="ko-read-k">day −65</span></p>
       <svg id="ko-chart" viewBox="0 0 720 420" role="img" aria-label="Coca-Cola daily trading volume from 65 trading days before to 10 days after the 2014 Super Bowl. A normal day is about 13 million shares; the first trading day after the game reached 23 million; the earnings report on 18 February reached 46 million."></svg>
       <p class="explainer-axis">Trading days before and after the game</p>
     </figure>
     <div class="explainer-steps">
-      <div class="ex-step" data-to="-1" data-show="">
+      <div class="ex-step" data-to="-1" data-show="day0">
         <h2 id="explainer-title">One company, one game.</h2>
         <p>This is how many Coca-Cola shares changed hands each day in the three months before the 2014 Super Bowl.</p>
       </div>
-      <div class="ex-step" data-to="-1" data-show="window baseline">
+      <div class="ex-step" data-to="-1" data-show="window baseline day0">
         <p>First we work out what a normal day looks like: the typical volume between 60 and 11 trading days before the game. For Coca-Cola, that is about <strong>13 million shares</strong>.</p>
       </div>
       <div class="ex-step" data-to="2" data-show="baseline day0 gap">
