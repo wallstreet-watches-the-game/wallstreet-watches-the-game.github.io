@@ -356,11 +356,14 @@
   const E = S.example;
   const NS = 'http://www.w3.org/2000/svg';
   const k0 = E.k[0], k1 = E.k[E.k.length - 1];
-  const top = Math.ceil(Math.max(...E.volume_m) / 10) * 10;
   const vAt = (k) => E.volume_m[E.k.indexOf(k)];
   const base = E.baseline_m, day0 = vAt(0), earnV = vAt(10);
   const fmt = (v) => `${Math.round(v)}M`;
-  let x, y, clipRect, head, layout = null;
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const readV = document.getElementById('ko-read-v'), readK = document.getElementById('ko-read-k');
+  const readout = readV && readV.parentElement;
+  // The y-axis fits what has been drawn so far, so the earnings spike visibly zooms the chart out.
+  let top = 30, topGoal = 30, x, y, clipRect, head, layout = null;
 
   function el(name, attrs, parent = svg, text) {
     const n = document.createElementNS(NS, name);
@@ -370,8 +373,8 @@
   }
   function build() {
     const narrow = window.innerWidth <= 600;
-    if (layout === narrow) return;
-    layout = narrow;
+    if (layout === `${narrow}${top}`) return;
+    layout = `${narrow}${top}`;
     svg.textContent = '';
     const W = narrow ? 400 : 720, H = narrow ? 300 : 420;
     const m = narrow ? { l: 34, r: 10, t: 14, b: 24 } : { l: 46, r: 18, t: 16, b: 30 };
@@ -396,6 +399,9 @@
     const band = el('g', { class: 'ko-layer ko-band' });
     el('rect', { x: x(-0.5), y: m.t, width: x(2.5) - x(-0.5), height: bottom - m.t }, band);
     el('text', { x: x(2.5) + 5, y: bottom - 8, class: 'ko-note' }, band, 'Days 0–2');
+    // abnormal volume itself: the area between the line and the normal level on days 0-2
+    const ex = [0, 1, 2].map((k) => `${x(k)},${y(Math.max(base, vAt(k)))}`);
+    el('path', { class: 'ko-excess', d: `M${x(0)},${y(base)}L${ex.join('L')}L${x(2)},${y(base)}Z` }, band);
 
     const defs = el('defs', {});
     const clip = el('clipPath', { id: 'ko-clip' }, defs);
@@ -407,11 +413,14 @@
 
     const bl = el('g', { class: 'ko-layer ko-baseline' });
     el('line', { x1: m.l, x2: W - m.r, y1: y(base), y2: y(base) }, bl);
-    el('text', { x: x(-63), y: y(base) + 20, class: 'ko-note' }, bl, `Normal day: ${base.toFixed(0)}M`);
+    const chip = el('rect', { class: 'ko-chip', rx: 3 }, bl);
+    const blText = el('text', { x: x(-62), y: y(base) + 5, class: 'ko-note' }, bl, `Normal day: ${base.toFixed(0)}M`);
+    const bb = blText.getBBox();   // the chip hides the line behind the label
+    Object.entries({ x: bb.x - 6, y: bb.y - 3, width: bb.width + 12, height: bb.height + 6 }).forEach(([a, v]) => chip.setAttribute(a, v));
 
     const d0 = el('g', { class: 'ko-layer ko-day0' });
     el('line', { x1: x(0), x2: x(0), y1: m.t, y2: bottom }, d0);
-    el('text', { x: x(0) - 5, y: bottom - 8, 'text-anchor': 'end', class: 'ko-note' }, d0, 'Super Bowl');
+    el('text', { x: x(0) - 6, y: m.t + 14, 'text-anchor': 'end', class: 'ko-note' }, d0, 'Super Bowl');
 
     const gap = el('g', { class: 'ko-layer ko-gap' });
     el('line', { x1: x(0), x2: x(0), y1: y(base), y2: y(day0) }, gap);
@@ -419,7 +428,7 @@
 
     const earn = el('g', { class: 'ko-layer ko-earn' });
     el('circle', { cx: x(10), cy: y(earnV), r: 8 }, earn);
-    el('text', { x: x(10) - 14, y: y(earnV) + 5, 'text-anchor': 'end', class: 'ko-note' }, earn, `Earnings: ${fmt(earnV)}`);
+    el('text', { x: x(10) - 12, y: y(earnV) + (narrow ? 22 : 28), 'text-anchor': 'end', class: 'ko-note' }, earn, `Earnings: ${fmt(earnV)}`);
 
     head = el('circle', { class: 'ko-head', r: narrow ? 4 : 5, cx: x(k0), cy: y(E.volume_m[0]), opacity: 0 });
     shown = null;
@@ -431,6 +440,7 @@
     return E.volume_m[i] + (E.volume_m[i + 1] - E.volume_m[i]) * t;
   };
   const steps = [...document.querySelectorAll('.ex-step')];
+  const section = svg.closest('.explainer');
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   let shown = null, ticking = false;
   function frame() {
@@ -445,7 +455,24 @@
       if (t < vh * trigger) active = i;
     });
     const rk = clamp(reveal, k0 - 0.5, k1);
+    const sr = section.getBoundingClientRect();
+    section.style.setProperty('--fx', clamp(-sr.top / Math.max(1, sr.height - vh)).toFixed(4));
+    let peak = 0;
+    for (let i = 0; i < E.k.length && E.k[i] <= rk; i++) peak = Math.max(peak, E.volume_m[i]);
+    if (rk > k0) peak = Math.max(peak, valueAt(rk));
+    topGoal = Math.max(30, Math.ceil(peak / 10) * 10);
+    if (Math.abs(topGoal - top) > 0.05) {
+      top = still.matches ? topGoal : top + (topGoal - top) * 0.16;
+      if (Math.abs(topGoal - top) < 0.05) top = topGoal;
+      build(); request();             // keep easing until the axis settles
+    }
     clipRect.setAttribute('width', Math.max(0, x(rk) + 1));
+    if (readout) {
+      const kk = Math.round(clamp(rk, k0, k1));
+      readV.textContent = `${valueAt(clamp(rk, k0, k1)).toFixed(1)}M`;
+      readK.textContent = kk === 0 ? 'day 0, after the game' : kk > 0 ? `day +${kk}` : `day −${-kk}`;
+      readout.classList.toggle('is-after', rk >= -0.5);
+    }
     const visible = rk > k0;
     head.setAttribute('opacity', visible && rk < k1 ? 1 : 0);
     if (visible) { head.setAttribute('cx', x(rk)); head.setAttribute('cy', y(valueAt(rk))); }

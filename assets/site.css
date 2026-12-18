@@ -104,17 +104,39 @@ h1 span + span { color: var(--flood); -webkit-text-stroke: 0; }
 /* ---------- What we measure: scroll-built explainer chart ---------- */
 .explainer { position: relative; max-width: 80rem; margin: 0 auto; padding: 0 var(--gutter); display: grid; grid-template-columns: minmax(0, 25rem) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); }
 .explainer-figure { display: none; }
-.js .explainer-figure { display: block; grid-column: 2; grid-row: 1; position: sticky; top: calc(50svh - 15rem); align-self: start; margin: 0; padding-top: 2rem; }
+.js .explainer-figure { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1.2rem; align-items: end; grid-column: 2; grid-row: 1; position: sticky; top: calc(50svh - 15rem); align-self: start; margin: 0; padding-top: 2rem; }
 .explainer-figure figcaption { color: var(--haze); font-size: var(--s-1); margin-bottom: .6rem; }
 .explainer-figure figcaption b { color: var(--flood); font-weight: 600; }
 .explainer-axis { text-align: center; color: var(--haze); font-size: var(--s-1); margin-top: .2rem; }
+/* the pitch at night: floodlit field in perspective; --fx (scroll progress, set in site.js) carries it toward the horizon */
+.explainer-field { grid-column: 1 / -1; grid-row: 1; align-self: start; position: sticky; top: 0; z-index: -1; width: 100vw; height: 100svh; margin-left: calc(50% - 50vw); overflow: hidden; pointer-events: none; }
+/* floodlight spill from the top corners, over a night sky that hides the far edge of the field */
+.explainer-field::after { content: ""; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 38% 55% at 6% -8%, rgba(234, 242, 238, .12), transparent 70%),
+    radial-gradient(ellipse 38% 55% at 94% -8%, rgba(234, 242, 238, .12), transparent 70%),
+    radial-gradient(ellipse 70% 16% at 50% 44%, rgba(166, 235, 201, .10), transparent 75%),
+    linear-gradient(180deg, var(--night) 38%, rgba(7, 20, 27, 0) 56%); }
+.explainer-field::before { content: ""; position: absolute; left: -40%; width: 180%; top: 38%; height: 420%; transform-origin: 50% 0;
+  transform: perspective(52rem) rotateX(64deg) translate3d(0, calc(var(--fx, 0) * -55%), 0);
+  background:
+    linear-gradient(90deg, transparent 27%, rgba(234, 242, 238, .2) 27% calc(27% + 4px), transparent calc(27% + 4px) calc(73% - 4px), rgba(234, 242, 238, .2) calc(73% - 4px) 73%, transparent 73%),
+    repeating-linear-gradient(180deg, rgba(234, 242, 238, .16) 0 3px, transparent 3px 1.4rem) 44% 0 / 2rem 100% no-repeat,
+    repeating-linear-gradient(180deg, rgba(234, 242, 238, .16) 0 3px, transparent 3px 1.4rem) 56% 0 / 2rem 100% no-repeat,
+    repeating-linear-gradient(180deg, rgba(234, 242, 238, .15) 0 3px, transparent 3px 7rem) 50% 0 / 46% 100% no-repeat,
+    repeating-linear-gradient(180deg, rgba(166, 235, 201, .06) 0 14rem, transparent 14rem 28rem);
+  -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent 85%); mask-image: linear-gradient(180deg, #000 60%, transparent 85%); }
+.js .explainer-figure { padding: 1.1rem 1.3rem .9rem; background: rgba(7, 20, 27, .86); border: 1px solid var(--line); border-top: 3px solid var(--mint); border-radius: 2px; box-shadow: 0 1.5rem 3rem -1rem rgba(0, 0, 0, .6); }
 #ko-chart { display: block; width: 100%; height: auto; overflow: visible; }
+#ko-chart, .explainer-axis { grid-column: 1 / -1; }
+.ko-readout { margin: 0 0 .6rem; text-align: right; color: var(--haze); font-size: var(--s-1); white-space: nowrap; }
+.ko-readout b { display: block; font: 800 clamp(1.9rem, 3vw, 2.6rem)/1 var(--display); color: var(--mint); font-variant-numeric: tabular-nums; transition: color .3s ease; }
+.ko-readout.is-after b { color: var(--amber); }
 .explainer-steps { grid-column: 1; grid-row: 1; padding: 22svh 0 30svh; }
 .ex-step { min-height: 78svh; display: flex; flex-direction: column; justify-content: center; }
 .ex-step-last { min-height: 60svh; }
 .ex-step > * { padding: 1.2rem 1.4rem; background: var(--stand); border-left: 3px solid var(--line); }
-.ex-step h2 { padding-bottom: 0; font-size: clamp(2.2rem, 3.6vw, 3.2rem); border-left-color: var(--mint); }
-.ex-step h2 + p { border-left-color: var(--mint); }
+.ex-step h2 { padding-bottom: .18em; font-size: clamp(2.2rem, 3.6vw, 3.2rem); border-left-color: var(--mint); }   /* room for the descender of "game" */
+.ex-step h2 + p { padding-top: .6rem; border-left-color: var(--mint); }
 .ex-step p { color: var(--haze); font-size: 1.15rem; line-height: 1.5; }
 .ex-step.is-active > * { border-left-color: var(--mint); }
 .ex-step strong { color: var(--flood); }
@@ -139,7 +161,9 @@ h1 span + span { color: var(--flood); -webkit-text-stroke: 0; }
 .ko-day0 line { stroke: var(--amber); stroke-width: 1.5; stroke-dasharray: 3 4; }
 .ko-day0 text, .ko-gap text, .ko-band text { fill: var(--amber); }
 .ko-gap line { stroke: var(--amber); stroke-width: 5; }
-.ko-band rect { fill: rgba(255, 181, 71, .16); }
+.ko-band rect { fill: rgba(255, 181, 71, .12); }
+.ko-excess { fill: rgba(255, 181, 71, .6); }
+.ko-chip { fill: var(--night); stroke: var(--line); }
 .ko-earn circle { fill: none; stroke: var(--flood); stroke-width: 2; }
 .ko-layer { opacity: 0; transition: opacity .45s ease; }
 #ko-chart[data-show~="window"] .ko-window, #ko-chart[data-show~="baseline"] .ko-baseline, #ko-chart[data-show~="day0"] .ko-day0,
@@ -264,7 +288,7 @@ dialog::backdrop { background: rgba(3, 9, 12, .82); backdrop-filter: blur(4px); 
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
   .explainer { grid-template-columns: 1fr; gap: 0; }
-  .js .explainer-figure { grid-column: 1; top: 3.4rem; padding: .8rem 0 .6rem; background: var(--night); z-index: 3; box-shadow: 0 1.5rem 1.5rem -1rem var(--night); }
+  .js .explainer-figure { grid-column: 1; top: 3.4rem; padding: .8rem 0 .6rem; background: var(--night); border: 0; border-radius: 0; z-index: 3; box-shadow: 0 1.5rem 1.5rem -1rem var(--night); }
   .explainer-steps { grid-column: 1; grid-row: 1; position: relative; z-index: 1; padding-top: 62svh; }
   .ex-step { min-height: 62svh; justify-content: flex-start; }
   .ex-step > * { background: rgba(14, 32, 41, .96); }
@@ -275,6 +299,7 @@ dialog::backdrop { background: rgba(3, 9, 12, .82); backdrop-filter: blur(4px); 
   .whistle { top: -22%; width: 42%; }
 }
 @media (max-width: 700px) {
+  .explainer-field::before { opacity: .5; }
   .bug { top: .6rem; height: 2.5rem; }
   .bug-chapter { display: none; }
   .bug-period { min-width: 0; border-radius: 3px; }
@@ -304,6 +329,7 @@ dialog::backdrop { background: rgba(3, 9, 12, .82); backdrop-filter: blur(4px); 
   .ticker-track { flex-wrap: wrap; width: auto; }
   .lamps.scan i { animation: none; }
   .ko-layer { transition: none; }
+  .explainer-field::before { transform: perspective(52rem) rotateX(64deg); }
 }
 @media (prefers-reduced-motion: reduce) and (max-width: 960px) {
   .ch-emotion .scene-art img { right: auto; left: 50%; margin-left: -30svh; }
